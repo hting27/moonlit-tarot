@@ -33,9 +33,16 @@ for(const c of T.cards)for(const reversed of [false,true])for(const topic of Obj
   const reading={spread:'single',topic,cards:[{id:c.id,reversed}]},d=T.interpret(reading)[0];
   assert.equal(d.meaning,reversed?c.reversed:c.upright);assert.ok(d.symbolism&&d.context&&d.positionMeaning);
   assert.ok(!('action' in d)&&!('question' in d),'reading contains no action list or reflection question');
-  assert.ok((d.meaning+d.symbolism+d.context+d.positionMeaning).length>200,'complete explanation');
+  assert.ok(d.meaning.length>40&&d.context.length>45&&d.positionMeaning.length>45,'each section explains a distinct aspect');
+  assert.ok(d.reference.url.startsWith('https://en.wikisource.org/wiki/The_Pictorial_Key_to_the_Tarot/'));
+  assert.ok(d.reference.locator.includes(c.en));
   assert.ok(!directive.test([d.meaning,d.context,d.positionMeaning,T.overview(reading)].join('')),'descriptive tone: '+c.id);count++;
 }
+for(const topic of Object.keys(T.topics)){
+ const contexts=T.cards.flatMap(c=>[false,true].map(reversed=>T.interpret({spread:'single',topic,cards:[{id:c.id,reversed}]})[0].context));
+ assert.equal(new Set(contexts).size,156,'each card and orientation has its own topic context');
+}
+for(const c of T.cards){const b=T.readingBasis[c.id];assert.equal(Object.keys(b.topics).length,4);assert.equal(new Set(Object.values(b.topics)).size,4);assert.notEqual(b.lenses[0],b.lenses[1]);}
 const reading={spread:'journey',topic:'love',cards:[{id:'major-0',reversed:false},{id:'cups-2',reversed:true},{id:'swords-6',reversed:false}]};
 assert.equal(T.interpret(reading).length,3);assert.ok(T.overview(reading).includes('過渡・前行'));
 assert.throws(()=>T.interpret({...reading,cards:Array(3).fill({id:'major-0',reversed:false})}));

@@ -1,6 +1,7 @@
 (function(root){
 'use strict';
 const T=root.Tarot||(typeof require==='function'?require('./tarot.js'):null);
+if(typeof require==='function'&&!T.readingBasis)require('./reading-basis.js');
 // Original descriptive readings. These describe symbolic possibilities rather than prescribe actions.
 const major=[
 ['愚者象徵尚未被既有經驗定義的開始，帶著好奇、自由與一點未知。這種狀態裡，期待與不安常常同時存在，還沒有完整答案也屬於這段旅程的一部分。','愚者逆位呈現開始之前的拉扯：一端是對未知的遲疑，另一端是急於越過準備的衝動。它描述的可能是內在步調與外在機會尚未對齊，而不是開始本身失去了價值。'],
@@ -89,30 +90,33 @@ wands:[
 ['錢幣國王象徵成熟的經營與長期形成的穩定。資源、責任與生活價值逐漸連在一起，也帶出成就如何成為支撐的主題。','錢幣國王逆位描述成果、安全與控制之間的張力。地位或穩定的外在形式，可能尚未與內心真正重視的生活相互貼合。']
 ]};
 for(const card of T.cards){const pair=card.suit==='major'?major[card.rank]:minor[card.suit][card.rank-1];card.upright=pair[0];card.reversed=pair[1];}
-const themes={major:'大阿爾克那較常映照一段經驗背後的價值、角色或內在轉變，因此它的意義可能比眼前單一事件更寬廣。',wands:'權杖的火元素意象，連結熱情、意志與投入的節奏；同一份力量在不同處境裡，也可能有不同的份量。',cups:'聖杯的水元素意象，連結情緒、關係與被接住的感受；內在經驗往往比表面的互動更有層次。',swords:'寶劍的風元素意象，連結思考、語言與界線；想法如何被形成、表達和理解，是這組牌常見的背景。',pentacles:'錢幣的土元素意象，連結時間、身體、資源與日常基礎；它較貼近一段經驗如何在現實生活中被承載。'};
-const context={
-general:{major:'在綜合主題裡，這張牌可能映照你如何理解目前的人生位置。它呈現的是一個值得被看見的核心經驗，而不是替整件事定下唯一結論。',wands:'在目前的處境裡，動機、投入感與外在節奏可能彼此牽動。事情的進度與內心的熱度有時一致，有時則需要較長時間才會被自己理解。',cups:'這個主題可能與感受是否被承認、關係是否具有支持性相連。外在情境即使相似，不同人的情緒經驗仍可能十分不同。',swords:'目前的經驗可能同時包含已知事實、個人理解與尚未確認的假設。它們之間的差異，往往影響一件事在心裡呈現的樣子。',pentacles:'這張牌把主題連向實際生活中的承載感，例如時間、身體與可用資源。穩定與滿足可能來自累積，也可能受到不同責任的牽動。'},
-love:{major:'放在感情與關係裡，它可能映照連結背後的價值、期待與自我認同。這是理解你在關係中感受的角度，並不能證實另一個人的想法或關係的必然結果。',wands:'關係中的吸引、主動性與相處節奏，可能是這張牌的背景。熱度能帶來靠近，也可能與彼此對穩定、自由或承諾的期待形成差異。',cups:'這張牌較貼近情感如何被表達、接住與回應。親近感不只來自互動的頻率，也與彼此是否感到被理解、能否保有真實感受有關。',swords:'感情中的語言、理解方式與界線可能具有較大份量。沉默與表達都可能帶著情緒，而同一句話在不同經驗裡，也可能被接收成不同意思。',pentacles:'日常的相處、付出與共同安排，可能比抽象承諾更貼近這張牌的主題。可靠與安全的感受，常與生活如何被共同承載相連。'},
-work:{major:'放在工作與學習裡，它可能連向角色認同、價值感與長期方向。外在成績與內在意義有時相互支持，有時也會呈現值得理解的距離。',wands:'工作或學習中的動力、願景與推進節奏，是這張牌可能映照的部分。想投入的程度與環境提供的空間，未必總在同一個步調上。',cups:'合作氛圍、歸屬與情緒支持，可能影響你對這段工作或學習經驗的感受。能力與表現之外，關係中的被理解感也可能具有份量。',swords:'資訊、標準、分工與表達方式，可能構成這個主題的重要背景。不同觀點未必只代表對錯，也可能來自角色、資源或理解範圍的差異。',pentacles:'這張牌貼近能力、時間與可見成果的累積。持續投入與回報之間的關係，可能同時牽動穩定感、成就感與對自己的評價。'},
-self:{major:'在自我成長的主題裡，它可能呈現某種正在被理解的內在經驗。不同時期的自己，可能對同一張牌產生不同的共鳴，這也反映經驗正在變化。',wands:'這張牌可能映照自主性、熱情與自我表達的關係。內在力量的樣貌不只包含向前的速度，也可能包含對自身節奏逐漸清楚的感受。',cups:'感受、需要與自我接納，可能是這個主題較柔軟的核心。情緒不一定立刻具有清楚名稱，但它的存在本身也構成對自己的認識。',swords:'自我對話、習慣性的解讀與內在界線，可能影響你如何看待自己。某些想法帶來理解，有些則可能與先前經驗留下的保護方式相連。',pentacles:'身體、日常與安全感的連結，是這張牌可能映照的範圍。自我價值有時會與表現或擁有相連，也可能在較平常的生活經驗裡逐漸形成。'}
+
+const positionFrames={
+ single:['這是本次單張牌所聚焦的切面；它描述的是經驗的某個角度，並不涵蓋整段生活。'],
+ journey:['這個線索放在過去，可能是已形成、仍影響現在的經驗；它並非對過去事件的事實重建。','這個線索放在現在，較接近眼前的感受或互動方式；同一處境仍可能有其他面向。','這個線索放在可能的發展，是當前主題延伸的一種想像；它不代表已經確定的未來。'],
+ insight:['這個線索構成目前處境的一部分，可能與外在事件相連，也可能更接近內心的感受。','這個線索使兩種需要或期待之間的牽動更清楚；張力可以存在於正位，也可以存在於逆位。','這個線索提供另一層理解，使同一段經驗有更多可被容納的意義，並不指定下一個決定。']
 };
-T.spreads.single.prompts=['作為單張牌，它像一個聚焦的切面，呈現此刻可能較有共鳴的心理或生活主題。單一意象並不包含整個處境，也容得下其他尚未浮現的面向。'];
-T.spreads.journey.prompts=['位於過去的影響，這張牌可能描述仍在心中留下回聲的經驗或期待。它並非對過往事件的事實重建，而是一種理解當下感受如何形成的象徵。','位於現在的狀態，它較接近目前正在經歷的情緒、理解或張力。這是一張關於此刻的圖像，並不代表整件事情只剩下這一種樣貌。','位於可能的發展，它呈現當前主題延續時，一種可以被想像的變化。這個位置不是固定的預告，外在條件與個人的感受都仍會流動。'];
 T.spreads.insight.name='內在風景';T.spreads.insight.positions=['目前的處境','其中的張力','更深的理解'];
-T.spreads.insight.prompts=['位於目前的處境，它像一個觀看整體的窗口，呈現事情表面之下較有份量的經驗。這種描述可能與外在事件相連，也可能更接近你對事件的感受。','位於其中的張力，這張牌可能呈現兩種需要、期待或節奏之間的牽動。正位與逆位都能帶出這種差異，並不是對好壞的評分。','位於更深的理解，它提供另一個觀看這段經驗的層次。它的角色是擴充可能的意義，而非替你指定下一個決定。'];
 T.interpret=function(reading){
-  const spread=T.spreads[reading.spread],topic=T.topics[reading.topic];
-  if(!spread||!topic||!Array.isArray(reading.cards)||reading.cards.length!==spread.positions.length)throw Error('Invalid reading');
-  const seen=new Set();return reading.cards.map((entry,i)=>{const card=T.cards.find(c=>c.id===entry.id);if(!card||seen.has(card.id)||typeof entry.reversed!=='boolean')throw Error('Invalid or duplicate card');seen.add(card.id);return{card,reversed:entry.reversed,position:spread.positions[i],meaning:entry.reversed?card.reversed:card.upright,symbolism:themes[card.suit],context:context[reading.topic][card.suit],positionMeaning:spread.prompts[i]};});
+ const spread=T.spreads[reading.spread],topic=T.topics[reading.topic];
+ if(!spread||!topic||!Array.isArray(reading.cards)||reading.cards.length!==spread.positions.length)throw Error('Invalid reading');
+ const seen=new Set();return reading.cards.map((entry,i)=>{
+ const card=T.cards.find(c=>c.id===entry.id);
+ if(!card||seen.has(card.id)||typeof entry.reversed!=='boolean')throw Error('Invalid or duplicate card');seen.add(card.id);
+ const basis=T.readingBasis[card.id],focus=basis.lenses[Number(entry.reversed)];
+ return {card,reversed:entry.reversed,position:spread.positions[i],focus,
+ meaning:entry.reversed?card.reversed:card.upright,symbolism:'原牌圖線索：'+basis.image+'。',
+ context:basis.topics[reading.topic]+(entry.reversed?'以逆位閱讀時，焦點偏向「':'以正位閱讀時，焦點偏向「')+focus+'」，而非對事情好壞的定論。',
+ positionMeaning:'「'+focus+'」位於「'+spread.positions[i]+'」。'+positionFrames[reading.spread][i],reference:basis.reference};
+ });
 };
 T.overview=function(reading){
-  const details=T.interpret(reading),topic=T.topics[reading.topic].name;
-  if(details.length===1){const d=details[0];return '這次以「'+topic+'」為背景，'+d.card.name+'的'+(d.reversed?'逆位':'正位')+'把焦點帶向「'+d.card.keywords+'」。'+d.meaning+'\n\n'+d.positionMeaning+' '+d.context;}
-  const [a,b,c]=details;
-  const movement=reading.spread==='journey'?'這三張牌形成一條象徵性的時間脈絡。'+a.card.name+'在過去的位置，帶出「'+a.card.keywords+'」留下的影響；'+b.card.name+'在現在的位置，使「'+b.card.keywords+'」成為此刻較鮮明的主題；'+c.card.name+'則在可能的發展裡，延伸出「'+c.card.keywords+'」這一層變化。':'這三張牌從不同層次觀看同一段經驗。'+a.card.name+'描繪目前處境裡的「'+a.card.keywords+'」；'+b.card.name+'讓其中的「'+b.card.keywords+'」成為可被理解的張力；'+c.card.name+'再以「'+c.card.keywords+'」擴充這段經驗的意義。';
-  const reversed=details.filter(d=>d.reversed).length;
-  const tone=reversed===0?'三張正位讓主題較直接地呈現，但每種特質仍可能因處境而具有不同份量。':reversed===3?'三張逆位使整體較偏向內在經驗，可能牽涉尚在醞釀、難以表達或尚未整合的感受。':'正逆位交錯，使這組牌同時帶有外在表現與內在調整的層次；它們可以並存，而不必互相抵銷。';
-  return '在「'+topic+'」的提問背景裡，'+movement+'\n\n'+tone+' '+b.context+' 這些牌共同提供的是理解處境的語言，並不替你的選擇設定唯一答案。';
+ const details=T.interpret(reading),topic=T.topics[reading.topic].name;
+ const name=d=>d.card.name+'（'+(d.reversed?'逆位':'正位')+'）';
+ if(details.length===1){const d=details[0];return '這次以「'+topic+'」為背景，'+name(d)+'把焦點帶向「'+d.focus+'」。這張牌的「'+d.card.keywords+'」像是一個切面，使同一段經驗中某些原本不易辨認的感受變得較清楚。完整的牌義、牌位與主題延伸分別放在下方，容得下你依實際處境有不同的理解。';}
+ const [a,b,c]=details;
+ if(reading.spread==='journey')return '在「'+topic+'」的背景裡，這三張牌形成一條象徵性的時間脈絡。'+name(a)+'讓過去的影響落在「'+a.focus+'」；到了現在，'+name(b)+'使「'+b.focus+'」變得較鮮明。兩者並置時，呈現的是經驗與此刻感受的交會，而非前者必然造成後者。\n\n'+name(c)+'在可能的發展裡延伸出「'+c.focus+'」，也帶來「'+c.card.keywords+'」這一層變化。這與現在牌的「'+b.focus+'」形成對照，讓發展的想像多了一個角度；它仍取決於實際互動與條件，並非固定預告。';
+ return '在「'+topic+'」的背景裡，'+name(a)+'以「'+a.focus+'」描繪目前處境；'+name(b)+'則以「'+b.focus+'」呈現其中的張力。這兩個線索能同時存在，並不表示其中一個感受需要被另一個否定。\n\n'+name(c)+'帶來「'+c.focus+'」，以「'+c.card.keywords+'」擴充原有視角。它讓理解從表面的處境與拉扯，延伸到另一種可能的意義，並不替你的選擇設定唯一答案。';
 };
 if(typeof module!=='undefined')module.exports=T;
 })(typeof window!=='undefined'?window:globalThis);

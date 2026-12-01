@@ -46,3 +46,15 @@ h1,h2,h3,h4,.brand,.footer-brand,.spread-option strong,.card-title,.library-card
 @media(prefers-reduced-motion:reduce){.orb-glow,.room-stars{animation:none!important}.fan-slot,.fan-inner,.card-rise,.pick-marker{transition:none!important}.room-stars{opacity:.5}}
 .room-whisper,.bottom-note p,.room-bottom .primary{font-weight:600}
 .reading-overview h3,.interpretation h3,.dialog-grid h2,.journal-item h3,.about-main h3,.empty-state h2{font-weight:700}
+.reading-source{margin-top:23px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:#cbbbd4;line-height:1.9}.reading-source summary{cursor:pointer;color:#e3c38a;min-height:30px}.reading-source p{margin:10px 0}.reading-source a{color:#e7cfa8;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}.reading-source .source-locator{font-size:13px;color:#baabc6}
+.fan-slot{transition-property:left,top,width,transform,opacity,filter;transition-duration:.85s;opacity:1}
+.is-clearing .fan-slot:not(.occupied){opacity:0;filter:blur(5px);pointer-events:none;transition:opacity .85s ease,filter 1s ease;transition-delay:calc(var(--row)*80ms + var(--order)*5ms)}
+.is-clearing .fan-slot:hover,.is-clearing .fan-slot:has(>.fan-card:focus-visible){z-index:calc(200 + var(--order))!important}
+.is-gathering .fan-slot.occupied{--gather-gap:clamp(96px,18vw,180px);left:calc(50% + var(--gather-column)*var(--gather-gap));top:19%;width:clamp(76px,11vw,132px);transform:translateX(-50%) rotate(0deg);transition:left 1.6s cubic-bezier(.3,.05,.2,1),top 1.6s cubic-bezier(.3,.05,.2,1),width 1.6s ease,transform 1.6s ease;transition-delay:calc((var(--gather-column) + 1)*75ms)}
+.is-gathering .occupied .slot-outline,.is-gathering .pick-marker{opacity:0;transition:opacity .5s}
+.is-gathering .chosen .card-rise{position:relative;transform:translateY(0);filter:drop-shadow(0 14px 12px #08040d90) drop-shadow(0 0 13px #dfb6ed70);animation:card-levitate 1.7s cubic-bezier(.3,.1,.2,1) both}
+.is-gathering .chosen .card-rise:after{content:'';position:absolute;inset:-17px;z-index:-1;border-radius:40%;background:radial-gradient(ellipse,#edc6ff3a,transparent 68%);pointer-events:none;animation:arrival-glow 2.4s ease both}
+.is-gathering .chosen .fan-back:after{opacity:.85;transform:translateX(25%)}
+@keyframes card-levitate{0%{transform:translateY(-24px) rotate(-2deg)}40%{transform:translateY(-65px) rotate(3deg)}100%{transform:translateY(0) rotate(0deg)}}
+@keyframes arrival-glow{0%{opacity:0;transform:scale(.7)}45%{opacity:1;transform:scale(1.3)}100%{opacity:.5;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.is-clearing .fan-slot,.is-gathering .fan-slot.occupied{transition:none!important}.is-gathering .chosen .card-rise,.is-gathering .chosen .card-rise:after{animation:none!important;transform:none}}
