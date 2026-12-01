@@ -19,7 +19,7 @@
 
 ## 本機開啟
 
-直接以現代瀏覽器開啟 `index.html`。這是純靜態網站，不需要安裝依賴、API 金鑰或後端服務。Google Fonts 無法連線時會使用本機中文字型。
+直接以現代瀏覽器開啟 `index.html`。這是純靜態網站，不需要安裝依賴、API 金鑰或後端服務。繁體中文採用網站內附的 Huninn 圓體與較粗字重，字型來源及授權見 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
 
 資料與抽牌邏輯測試：
 

@@ -2,6 +2,7 @@
 'use strict';
 const T=window.Tarot,el=id=>document.getElementById(id);
 const room=el('tarot-room'),fan=el('table-fan'),idle=el('idle-deck');
+fan.tabIndex=0;
 let table=null,reading=null,onComplete=null,phase='idle',generation=0;
 const reduced=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const pause=ms=>new Promise(resolve=>setTimeout(resolve,reduced()?0:ms));
@@ -41,12 +42,12 @@ async function start(options,complete){
   el('room-begin').hidden=true;el('read-table').hidden=true;el('selection-controls').hidden=true;el('table-selection').innerHTML='';el('table-hint').textContent='牌正在輕輕交錯，讓這一刻慢下來。';fan.hidden=true;fan.innerHTML='';idle.hidden=false;
   room.classList.remove('has-fan');room.classList.add('is-shuffling');whisper('「我會把牌輕輕洗好。此刻，你可以只是安靜地坐著。」');room.scrollIntoView({behavior:reduced()?'instant':'smooth',block:'start'});
   await pause(1800);if(token!==generation)return;room.classList.remove('is-shuffling');room.classList.add('has-fan');idle.hidden=true;phase='opening';renderFan();
-  whisper('「78 張牌，已在桌上分成三層。哪一張，讓你想多停留一會兒？」');await pause(950);if(token!==generation)return;phase='ready';paintChosen();fan.querySelector('button')?.focus({preventScroll:true});
+  whisper('「78 張牌，已在桌上分成三層。哪一張，讓你想多停留一會兒？」');await pause(950);if(token!==generation)return;phase='ready';paintChosen();fan.focus({preventScroll:true});
 }
 el('confirm-table').addEventListener('click',confirm);
 el('clear-selection').addEventListener('click',()=>{if(phase!=='ready')return;table.chosen=[];paintChosen();whisper('「好，讓我們重新感受一次。這裡沒有需要趕上的步調。」');});
 el('read-table').addEventListener('click',()=>el('reading-result').scrollIntoView({behavior:reduced()?'instant':'smooth',block:'start'}));
-fan.addEventListener('keydown',event=>{if(phase!=='ready'||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(event.key))return;const buttons=[...fan.querySelectorAll('button')],at=buttons.indexOf(document.activeElement);if(at<0)return;event.preventDefault();const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-26,ArrowDown:26}[event.key];const next=event.key==='Home'?Math.floor(at/26)*26:event.key==='End'?Math.floor(at/26)*26+25:Math.max(0,Math.min(77,at+delta));buttons[next].focus({preventScroll:true});});
+fan.addEventListener('keydown',event=>{if(phase!=='ready'||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(event.key))return;const buttons=[...fan.querySelectorAll('button')],at=buttons.indexOf(document.activeElement);event.preventDefault();if(at<0){buttons[event.key==='Home'?0:event.key==='End'?25:12]?.focus({preventScroll:true});return;}const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-26,ArrowDown:26}[event.key];const next=event.key==='Home'?Math.floor(at/26)*26:event.key==='End'?Math.floor(at/26)*26+25:Math.max(0,Math.min(77,at+delta));buttons[next].focus({preventScroll:true});});
 function reset(){generation++;table=null;reading=null;onComplete=null;phase='idle';fan.hidden=true;fan.innerHTML='';idle.hidden=false;room.classList.remove('has-fan','is-shuffling');el('read-table').hidden=true;el('selection-controls').hidden=true;el('room-begin').hidden=false;el('table-selection').innerHTML='';el('table-hint').textContent='一點燭光，一個問題，一段與自己的對話。';whisper('「不必急著找到答案，我會陪你慢慢看。」');}
 function restore(saved){reset();const s=saved.tableSnapshot;if(!s)return;try{const restored=T.createTable(s.deck,T.spreads[saved.spread].positions.length);if(!Array.isArray(s.chosen)||s.chosen.length!==saved.cards.length||new Set(s.chosen).size!==s.chosen.length)return;for(const index of s.chosen)if(!T.pickTableCard(restored,index))return;const picks=restored.chosen.map(i=>restored.deck[i]);if(!picks.every((c,i)=>c.id===saved.cards[i].id&&c.reversed===saved.cards[i].reversed)||!T.confirmTable(restored))return;table=restored;reading=saved;phase='complete';idle.hidden=true;el('room-begin').hidden=true;room.classList.add('has-fan');renderFan();paintChosen();el('read-table').hidden=false;whisper('「這是那一次相遇的牌。現在的你，也許會讀到不同的感受。」');}catch{reset();}}
 window.TarotRoom={start,reset,restore};
