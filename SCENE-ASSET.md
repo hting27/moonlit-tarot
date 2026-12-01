@@ -1,5 +1,17 @@
 # 桌景素材與生成紀錄
 
+## 水晶球施法姿勢與動畫
+
+- 新增素材：`assets/moonlit-casting.png`
+- 使用內建 image_gen 編輯原背景，保留房間與角色，將原本平放的雙手改為環繞水晶球的施法姿勢。
+- 光霧、掌心光流、星點與旋轉光環由原創 SVG 與 CSS 動畫呈現；正常動態模式約 3.8 秒後才展開卡牌，減少動態效果模式採短暫靜態光暈。
+- 初始牌堆以 22 層紙張邊緣與燙金封面呈現厚度，持續橫放於桌面。
+
+### 施法姿勢的最終編輯提示
+
+Use case: precise-object-edit. Edit target: the attached moonlit tarot room illustration. Create an aligned alternate animation frame for this exact website background. Change ONLY the seated veiled woman's hands and forearms: she now holds both hands hovering gracefully beside and slightly above the crystal ball, palms directed inward toward it, fingers relaxed and elegantly separated as if gently casting a calming spell. Left hand near x=580 y=425 and right hand near x=955 y=425 in the 1536x1024 canvas; wrists lead naturally from the same black sleeves. Both hands must be clearly visible framing the glowing orb without covering it. EXACTLY two anatomically correct hands, five fingers on each; remove the original resting hands from the tabletop by moving them into the new pose. Add a subtle warm lavender reflection of the orb onto fingertips, understated light only; leave magical rings and particles out because they will be animated in code. Preserve the woman's identity and completely veiled face, black robe, jewelry style, chair, velvet curtains, all candles, flowers, moon and celestial arc, the crystal ball center x768 y487, its exact size and stand, the empty lower tabletop, camera, framing, colors and all other object positions. Keep the image the exact same 1536x1024 composition with pixel-aligned background wherever possible. Mysterious, peaceful and reassuring, no horror. No cards, no text, no logos, no watermark.
+
+
 本次使用內建 image_gen 工具產生背景，無使用 CLI 或 API 金鑰。
 
 - 專案素材：`assets/moonlit-sanctuary.png`
